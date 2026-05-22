@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Xperts — Expert Haat, Ghar Samma</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --white: #f8f4ee;
+    --orange: #ff5c1a;
+    --orange-light: #ff7a3d;
+    --navy: #0f1f3d;
+    --navy-light: #1a3260;
+    --cream: #f8f4ee;
+    --gray: #6b7280;
+    --gray-light: #f1ede7;
+    --green: #22c55e;
+    --card-bg: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--black);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 { font-family: 'Syne', sans-serif; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 60px;
+    background: rgba(10,10,10,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 1.6rem;
+    color: var(--white);
+    letter-spacing: -0.5px;
+  }
+  .logo span { color: var(--orange); }
+
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    color: rgba(248,244,238,0.7);
+    text-decoration: none; font-size: 0.9rem;
+    font-weight: 500; letter-spacing: 0.3px;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--white); }
+
+  .nav-cta {
+    background: var(--orange);
+    color: white; border: none;
+    padding: 10px 24px; border-radius: 50px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700; font-size: 0.9rem;
+    cursor: pointer; transition: all 0.2s;
+    letter-spacing: 0.3px;
+  }
+  .nav-cta:hover { background: var(--orange-light); transform: translateY(-1px); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: var(--navy);
+    display: flex; align-items: center;
+    position: relative; overflow: hidden;
+    padding: 120px 60px 80px;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: 
+      radial-gradient(ellipse 60% 60% at 80% 50%, rgba(255,92,26,0.15) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 20% 80%, rgba(255,92,26,0.08) 0%, transparent 60%);
+  }
+
+  .hero-grid {
+    position: absolute; inset: 0; opacity: 0.04;
+    background-image: linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .hero-content { position: relative; z-index: 2; max-width: 680px; }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,92,26,0.15);
+    border: 1px solid rgba(255,92,26,0.3);
+    color: var(--orange-light);
+    padding: 6px 16px; border-radius: 50px;
+    font-size: 0.8rem; font-weight: 500;
+    margin-bottom: 28px;
+    animation: fadeUp 0.6s ease both;
+  }
+  .badge-dot {
+    width: 6px; height: 6px;
+    background: var(--orange); border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.5); }
+  }
+
+  .hero h1 {
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    font-weight: 800; line-height: 1.05;
+    color: var(--white);
+    margin-bottom: 24px;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+  .hero h1 .accent { color: var(--orange); }
+
+  .hero p {
+    font-size: 1.15rem; color: rgba(248,244,238,0.65);
+    line-height: 1.7; max-width: 480px;
+    margin-bottom: 40px;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+
+  .hero-actions {
+    display: flex; gap: 16px; align-items: center;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+
+  .btn-primary {
+    background: var(--orange);
+    color: white; border: none;
+    padding: 14px 32px; border-radius: 50px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700; font-size: 1rem;
+    cursor: pointer; transition: all 0.25s;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-primary:hover { background: var(--orange-light); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(255,92,26,0.4); }
+
+  .btn-secondary {
+    color: rgba(248,244,238,0.8);
+    text-decoration: none;
+    font-weight: 500; font-size: 0.95rem;
+    display: flex; align-items: center; gap: 8px;
+    transition: color 0.2s;
+  }
+  .btn-secondary:hover { color: var(--white); }
+
+  .hero-stats {
+    position: absolute; right: 60px; bottom: 80px;
+    display: flex; gap: 48px;
+    animation: fadeUp 0.6s 0.4s ease both;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 2.2rem;
+    color: var(--orange);
+    display: block;
+  }
+  .stat-label { color: rgba(248,244,238,0.5); font-size: 0.8rem; margin-top: 4px; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* SERVICES */
+  .section { padding: 100px 60px; }
+  .section-label {
+    font-size: 0.8rem; font-weight: 600;
+    letter-spacing: 2px; text-transform: uppercase;
+    color: var(--orange); margin-bottom: 16px;
+  }
+  .section-title {
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 800; line-height: 1.1;
+    margin-bottom: 16px;
+    color: var(--black);
+  }
+  .section-sub {
+    color: var(--gray); font-size: 1.05rem;
+    line-height: 1.6; max-width: 500px;
+    margin-bottom: 60px;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+  }
+
+  .service-card {
+    background: var(--card-bg);
+    border: 1px solid #e8e2da;
+    border-radius: 20px;
+    padding: 32px 28px;
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--orange);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .service-card:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(0,0,0,0.08); border-color: transparent; }
+  .service-card:hover::before { transform: scaleX(1); }
+
+  .service-icon {
+    width: 56px; height: 56px;
+    background: var(--gray-light);
+    border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem; margin-bottom: 20px;
+    transition: background 0.3s;
+  }
+  .service-card:hover .service-icon { background: rgba(255,92,26,0.1); }
+
+  .service-card h3 {
+    font-size: 1.1rem; font-weight: 700;
+    margin-bottom: 8px; color: var(--black);
+  }
+  .service-card p {
+    font-size: 0.88rem; color: var(--gray);
+    line-height: 1.6; margin-bottom: 20px;
+  }
+  .service-price {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700; color: var(--orange);
+    font-size: 1rem;
+  }
+  .service-price span { color: var(--gray); font-size: 0.8rem; font-family: 'DM Sans', sans-serif; font-weight: 400; }
+
+  /* HOW IT WORKS */
+  .how-section { background: var(--navy); }
+  .how-section .section-title, .how-section .section-label { color: var(--white); }
+  .how-section .section-title { color: var(--white); }
+
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; position: relative; }
+  .steps::before {
+    content: '';
+    position: absolute; top: 40px; left: 10%; right: 10%;
+    height: 1px; background: rgba(255,255,255,0.1);
+  }
+
+  .step { text-align: center; padding: 0 24px; }
+  .step-num {
+    width: 80px; height: 80px;
+    background: rgba(255,92,26,0.15);
+    border: 2px solid rgba(255,92,26,0.3);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 1.5rem;
+    color: var(--orange);
+    margin: 0 auto 24px;
+    position: relative; z-index: 2;
+    background: var(--navy);
+  }
+  .step h4 {
+    font-size: 1rem; font-weight: 700;
+    color: var(--white); margin-bottom: 10px;
+  }
+  .step p { font-size: 0.85rem; color: rgba(248,244,238,0.5); line-height: 1.6; }
+
+  /* XPERTS / WORKERS */
+  .xperts-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px; }
+
+  .xpert-card {
+    background: white; border: 1px solid #e8e2da;
+    border-radius: 20px; padding: 28px;
+    text-align: center; transition: all 0.3s;
+  }
+  .xpert-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,0.08); }
+
+  .xpert-avatar {
+    width: 80px; height: 80px;
+    border-radius: 50%; margin: 0 auto 16px;
+    font-size: 2.4rem; line-height: 80px;
+    background: var(--gray-light);
+    position: relative;
+  }
+  .xpert-badge {
+    position: absolute; bottom: 2px; right: 2px;
+    width: 20px; height: 20px;
+    background: var(--green); border-radius: 50%;
+    border: 2px solid white;
+  }
+  .xpert-card h4 { font-size: 1rem; font-weight: 700; margin-bottom: 4px; }
+  .xpert-card .skill { font-size: 0.82rem; color: var(--orange); font-weight: 500; margin-bottom: 12px; }
+  .xpert-stars { color: #f59e0b; font-size: 0.85rem; margin-bottom: 6px; }
+  .xpert-jobs { font-size: 0.8rem; color: var(--gray); }
+
+  .btn-book {
+    display: block; width: 100%;
+    margin-top: 16px; padding: 10px;
+    background: var(--gray-light);
+    border: none; border-radius: 10px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700; font-size: 0.85rem;
+    cursor: pointer; transition: all 0.2s;
+    color: var(--black);
+  }
+  .btn-book:hover { background: var(--orange); color: white; }
+
+  /* BOOKING FORM */
+  .booking-section { background: var(--gray-light); }
+
+  .booking-wrapper {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 60px; align-items: center;
+  }
+
+  .booking-form-card {
+    background: white; border-radius: 24px;
+    padding: 48px; box-shadow: 0 20px 60px rgba(0,0,0,0.06);
+  }
+  .booking-form-card h3 { font-size: 1.6rem; margin-bottom: 8px; }
+  .booking-form-card p { color: var(--gray); font-size: 0.9rem; margin-bottom: 32px; }
+
+  .form-group { margin-bottom: 20px; }
+  .form-group label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 8px; color: var(--black); }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%; padding: 12px 16px;
+    border: 1.5px solid #e8e2da;
+    border-radius: 12px; font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem; color: var(--black);
+    transition: border-color 0.2s;
+    background: var(--gray-light);
+    outline: none;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    border-color: var(--orange); background: white;
+  }
+  .form-group textarea { resize: vertical; min-height: 90px; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  .submit-btn {
+    width: 100%; padding: 14px;
+    background: var(--orange); color: white;
+    border: none; border-radius: 12px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700; font-size: 1rem;
+    cursor: pointer; transition: all 0.2s;
+    margin-top: 8px;
+  }
+  .submit-btn:hover { background: var(--orange-light); transform: translateY(-1px); }
+
+  .booking-info h3 { font-size: 2rem; margin-bottom: 20px; }
+  .booking-info p { color: var(--gray); line-height: 1.7; margin-bottom: 32px; }
+
+  .info-item {
+    display: flex; gap: 16px; align-items: flex-start;
+    margin-bottom: 24px;
+  }
+  .info-icon {
+    width: 44px; height: 44px; min-width: 44px;
+    background: rgba(255,92,26,0.1);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+  }
+  .info-item h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 4px; }
+  .info-item p { font-size: 0.85rem; color: var(--gray); margin: 0; }
+
+  /* PRODUCTS */
+  .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; }
+
+  .product-card {
+    background: white; border: 1px solid #e8e2da;
+    border-radius: 20px; overflow: hidden;
+    transition: all 0.3s;
+  }
+  .product-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,0.08); }
+
+  .product-img {
+    height: 140px; background: var(--gray-light);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 3rem;
+  }
+  .product-body { padding: 20px; }
+  .product-body h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 6px; }
+  .product-body p { font-size: 0.8rem; color: var(--gray); margin-bottom: 14px; }
+  .product-footer { display: flex; justify-content: space-between; align-items: center; }
+  .product-price { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem; color: var(--orange); }
+  .add-btn {
+    width: 32px; height: 32px;
+    background: var(--orange); color: white;
+    border: none; border-radius: 8px;
+    font-size: 1.2rem; cursor: pointer;
+    transition: all 0.2s;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .add-btn:hover { background: var(--orange-light); transform: scale(1.1); }
+
+  /* FOOTER */
+  footer {
+    background: var(--black);
+    color: rgba(248,244,238,0.5);
+    padding: 60px;
+  }
+  .footer-grid {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px; margin-bottom: 48px;
+  }
+  .footer-brand .logo { display: block; margin-bottom: 16px; }
+  .footer-brand p { font-size: 0.88rem; line-height: 1.7; max-width: 260px; }
+  .footer-col h5 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700; color: var(--white);
+    margin-bottom: 16px; font-size: 0.9rem;
+  }
+  .footer-col a {
+    display: block; color: rgba(248,244,238,0.5);
+    text-decoration: none; font-size: 0.85rem;
+    margin-bottom: 10px; transition: color 0.2s;
+  }
+  .footer-col a:hover { color: var(--orange); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 28px; display: flex;
+    justify-content: space-between; align-items: center;
+    font-size: 0.82rem;
+  }
+  .wa-btn {
+    position: fixed; bottom: 28px; right: 28px;
+    width: 60px; height: 60px;
+    background: #25d366; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.8rem; cursor: pointer;
+    box-shadow: 0 8px 24px rgba(37,211,102,0.4);
+    z-index: 99; transition: all 0.3s;
+    text-decoration: none;
+  }
+  .wa-btn:hover { transform: scale(1.1); }
+
+  /* MODAL */
+  .modal-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.7);
+    z-index: 200; display: none;
+    align-items: center; justify-content: center;
+    backdrop-filter: blur(4px);
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: white; border-radius: 24px;
+    padding: 40px; max-width: 480px; width: 90%;
+    position: relative;
+    animation: modalIn 0.3s ease;
+  }
+  @keyframes modalIn {
+    from { opacity: 0; transform: scale(0.95) translateY(20px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  .modal-close {
+    position: absolute; top: 20px; right: 20px;
+    background: var(--gray-light); border: none;
+    width: 32px; height: 32px; border-radius: 50%;
+    cursor: pointer; font-size: 1rem;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .modal h3 { font-size: 1.4rem; margin-bottom: 8px; }
+  .modal p { color: var(--gray); font-size: 0.9rem; margin-bottom: 24px; }
+  .success-icon { font-size: 3rem; text-align: center; margin-bottom: 16px; }
+
+  /* TABS */
+  .page-tabs {
+    display: flex; gap: 8px;
+    padding: 20px 60px; background: white;
+    border-bottom: 1px solid #e8e2da;
+    position: sticky; top: 68px; z-index: 50;
+  }
+  .tab-btn {
+    padding: 8px 20px; border: none;
+    border-radius: 50px; font-family: 'DM Sans', sans-serif;
+    font-weight: 500; font-size: 0.88rem;
+    cursor: pointer; transition: all 0.2s;
+    background: var(--gray-light); color: var(--black);
+  }
+  .tab-btn.active { background: var(--orange); color: white; }
+  .tab-btn:hover:not(.active) { background: #e8e2da; }
+
+  .page { display: none; }
+  .page.active { display: block; }
+
+  @media (max-width: 768px) {
+    nav { padding: 14px 20px; }
+    .nav-links { display: none; }
+    .hero { padding: 100px 20px 120px; }
+    .hero-stats { right: 20px; bottom: 40px; gap: 24px; }
+    .stat-num { font-size: 1.6rem; }
+    .section { padding: 60px 20px; }
+    .booking-wrapper { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr 1fr; gap: 32px; }
+    .steps::before { display: none; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+    .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+    .page-tabs { padding: 16px 20px; overflow-x: auto; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">X<span>perts</span></div>
+  <ul class="nav-links">
+    <li><a href="#" onclick="showPage('services')">Services</a></li>
+    <li><a href="#" onclick="showPage('xperts')">Our Xperts</a></li>
+    <li><a href="#" onclick="showPage('products')">Products</a></li>
+    <li><a href="#" onclick="showPage('booking')">Book Now</a></li>
+  </ul>
+  <button class="nav-cta" onclick="showPage('booking')">Book a Service</button>
+</nav>
+
+<!-- PAGE TABS (navigation) -->
+<div class="page-tabs" style="margin-top:68px;">
+  <button class="tab-btn active" onclick="showPage('home')">🏠 Home</button>
+  <button class="tab-btn" onclick="showPage('services')">⚡ Services</button>
+  <button class="tab-btn" onclick="showPage('xperts')">👷 Our Xperts</button>
+  <button class="tab-btn" onclick="showPage('products')">🛒 Products</button>
+  <button class="tab-btn" onclick="showPage('booking')">📅 Book Now</button>
+</div>
+
+<!-- ===== HOME PAGE ===== -->
+<div class="page active" id="page-home">
+  <!-- HERO -->
+  <section class="hero" style="margin-top:0;">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <div class="badge-dot"></div>
+        Now serving Butwal & surrounding areas
+      </div>
+      <h1>Expert <span class="accent">Haat,</span><br>Ghar Samma.</h1>
+      <p>Electrical, plumbing, bike repair, domestic help — professional Xperts at your doorstep. Book in 60 seconds, get help in hours.</p>
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="showPage('booking')">Book a Service →</button>
+        <a href="#" class="btn-secondary" onclick="showPage('services')">▶ See All Services</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-num">50+</span>
+        <div class="stat-label">Services Done</div>
+      </div>
+      <div class="stat">
+        <span class="stat-num">12</span>
+        <div class="stat-label">Active Xperts</div>
+      </div>
+      <div class="stat">
+        <span class="stat-num">4.9★</span>
+        <div class="stat-label">Avg Rating</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section how-section">
+    <div class="section-label">Simple Process</div>
+    <div class="section-title" style="color:white;">How Xperts Works</div>
+    <div class="steps" style="margin-top:60px;">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h4>Choose a Service</h4>
+        <p>Pick from electrical, plumbing, bike repair, and more</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h4>Book Online</h4>
+        <p>Fill a quick form — name, address, preferred time</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h4>Xpert Arrives</h4>
+        <p>We assign the best expert near you. Track in real time</p>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <h4>Pay & Rate</h4>
+        <p>Pay after the job. Rate your Xpert to help others</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- POPULAR SERVICES PREVIEW -->
+  <section class="section">
+    <div class="section-label">What We Do</div>
+    <div class="section-title">Popular Services</div>
+    <div class="section-sub">From fixing a leaky pipe to full home wiring — our Xperts handle it all, professionally and on time.</div>
+    <div class="services-grid">
+      <div class="service-card" onclick="showPage('booking')">
+        <div class="service-icon">⚡</div>
+        <h3>Electrical Repair</h3>
+        <p>Wiring, switches, fans, short circuits, MCB, and more.</p>
+        <div class="service-price">From NPR 300 <span>/ visit</span></div>
+      </div>
+      <div class="service-card" onclick="showPage('booking')">
+        <div class="service-icon">🔧</div>
+        <h3>Plumbing</h3>
+        <p>Leak fix, pipe installation, tap replacement, drain cleaning.</p>
+        <div class="service-price">From NPR 400 <span>/ visit</span></div>
+      </div>
+      <div class="service-card" onclick="showPage('booking')">
+        <div class="service-icon">🏍️</div>
+        <h3>Bike Repair</h3>
+        <p>At-door servicing, oil change, puncture, chain fix.</p>
+        <div class="service-price">From NPR 300 <span>/ visit</span></div>
+      </div>
+      <div class="service-card" onclick="showPage('booking')">
+        <div class="service-icon">🏠</div>
+        <h3>Domestic Help</h3>
+        <p>Cleaning, cooking, laundry — trusted local helpers.</p>
+        <div class="service-price">From NPR 600 <span>/ half-day</span></div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:40px;">
+      <button class="btn-primary" onclick="showPage('services')">View All Services →</button>
+    </div>
+  </section>
+</div>
+
+<!-- ===== SERVICES PAGE ===== -->
+<div class="page" id="page-services">
+  <section class="section">
+    <div class="section-label">What We Offer</div>
+    <div class="section-title">All Services</div>
+    <div class="section-sub">Professional, verified Xperts for every home and vehicle need.</div>
+    <div class="services-grid">
+      <div class="service-card" onclick="openBookModal('Electrical Repair')">
+        <div class="service-icon">⚡</div>
+        <h3>Electrical Repair</h3>
+        <p>Short circuit, wiring, fan/light installation, MCB, meter issues.</p>
+        <div class="service-price">From NPR 300 <span>/ visit</span></div>
+      </div>
+      <div class="service-card" onclick="openBookModal('Full Home Wiring')">
+        <div class="service-icon">🏡</div>
+        <h3>Full Home Wiring</h3>
+        <p>Complete wiring for new homes or rewiring of old buildings.</p>
+        <div class="service-price">From NPR 800 <span>/ room</span></div>
+      </div>
+      <div class="service-card" onclick="openBookModal('Plumbing Repair')">
+        <div class="service-icon">🔧</div>
+        <h3>Plumbing Repair</h3>
+        <p>Leak fix, tap replacement, water pressure issues, drain cleaning.</p>
+        <div class="service-price">From NPR 400 <span>/ visit</span></div>
+      </div>
+      <div class="service-card" onclick="openBookModal('Pipe Installation')">
+        <div class="service-icon">🚿</div>
+        <h3>Pipe Installation</h3>
+        <p>New pipe fitting, bathroom setup, kitchen plumbing.</p>
+        <div class="service-price">From NPR 1,000 <span>/ job</span></div>
+      </div>
+      <div class="service-card" onclick="openBookModal('Bike Repair')">
+        <div class="service-icon">🏍️</div>
+        <h3>Bike Repair at Door</h3>
+        <p>Oil change, puncture, chain, brakes — at your doorstep.</p>
+        <div class="service-price">From NPR 300 <span>/ visit</span></div>
+      </div>
+      <div class="service-card" onclick="openBookModal('Car Wash')">
+        <div class="service-icon">🚗</div>
+        <h3>Car Wash at Home</h3>
+        <p>Full exterior + interior cleaning at your parking.</p>
+        <div class="service-price">From NPR 500 <span>/ wash</span></div>
+      </div>
+      <div class="service-card" onclick="openBookModal('Domestic Help')">
+        <div class="service-icon">🧹</div>
+        <h3>Domestic Help</h3>
+        <p>Cleaning, cooking, laundry — verified local helpers.</p>
+        <div class="service-price">From NPR 600 <span>/ half-day</span></div>
+      </div>
+      <div class="service-card" onclick="openBookModal('Product Delivery')">
+        <div class="service-icon">📦</div>
+        <h3>Product Delivery</h3>
+        <p>Electrical fittings, plumbing parts delivered to your door.</p>
+        <div class="service-price">From NPR 50 <span>/ delivery</span></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===== XPERTS PAGE ===== -->
+<div class="page" id="page-xperts">
+  <section class="section">
+    <div class="section-label">Meet the Team</div>
+    <div class="section-title">Our Xperts</div>
+    <div class="section-sub">Verified, trained, and rated professionals ready to serve you in Butwal.</div>
+    <div class="xperts-grid">
+      <div class="xpert-card">
+        <div class="xpert-avatar" style="font-size:2.4rem;line-height:80px;">👨‍🔧</div>
+        <h4>Ram Bahadur</h4>
+        <div class="skill">⚡ Electrical Expert</div>
+        <div class="xpert-stars">★★★★★</div>
+        <div class="xpert-jobs">142 jobs completed · 5 yrs exp</div>
+        <button class="btn-book" onclick="openBookModal('Electrical Repair')">Book Ram →</button>
+      </div>
+      <div class="xpert-card">
+        <div class="xpert-avatar" style="font-size:2.4rem;line-height:80px;">👨‍🔧</div>
+        <h4>Suresh Thapa</h4>
+        <div class="skill">🔧 Plumbing Expert</div>
+        <div class="xpert-stars">★★★★★</div>
+        <div class="xpert-jobs">89 jobs completed · 3 yrs exp</div>
+        <button class="btn-book" onclick="openBookModal('Plumbing Repair')">Book Suresh →</button>
+      </div>
+      <div class="xpert-card">
+        <div class="xpert-avatar" style="font-size:2.4rem;line-height:80px;">🧑‍🔧</div>
+        <h4>Bikash Oli</h4>
+        <div class="skill">🏍️ Bike & Car Repair</div>
+        <div class="xpert-stars">★★★★☆</div>
+        <div class="xpert-jobs">56 jobs completed · 2 yrs exp</div>
+        <button class="btn-book" onclick="openBookModal('Bike Repair')">Book Bikash →</button>
+      </div>
+      <div class="xpert-card">
+        <div class="xpert-avatar" style="font-size:2.4rem;line-height:80px;">👩‍🍳</div>
+        <h4>Sita Devi</h4>
+        <div class="skill">🧹 Domestic Help</div>
+        <div class="xpert-stars">★★★★★</div>
+        <div class="xpert-jobs">203 jobs completed · 4 yrs exp</div>
+        <button class="btn-book" onclick="openBookModal('Domestic Help')">Book Sita →</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===== PRODUCTS PAGE ===== -->
+<div class="page" id="page-products">
+  <section class="section">
+    <div class="section-label">Shop & Order</div>
+    <div class="section-title">Products</div>
+    <div class="section-sub">Order electrical fittings, plumbing parts, and home essentials — delivered to your door in Butwal.</div>
+    <div class="products-grid">
+      <div class="product-card">
+        <div class="product-img">💡</div>
+        <div class="product-body">
+          <h4>LED Bulb 9W</h4>
+          <p>Energy-saving, long-life LED bulb. Warm white.</p>
+          <div class="product-footer">
+            <div class="product-price">NPR 120</div>
+            <button class="add-btn" onclick="addToCart('LED Bulb 9W', 120)">+</button>
+          </div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img">🔌</div>
+        <div class="product-body">
+          <h4>Extension Board (4 plug)</h4>
+          <p>4 socket extension with surge protection, 3m wire.</p>
+          <div class="product-footer">
+            <div class="product-price">NPR 450</div>
+            <button class="add-btn" onclick="addToCart('Extension Board', 450)">+</button>
+          </div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img">🚰</div>
+        <div class="product-body">
+          <h4>Brass Tap (Standard)</h4>
+          <p>Durable brass tap for kitchen or bathroom.</p>
+          <div class="product-footer">
+            <div class="product-price">NPR 380</div>
+            <button class="add-btn" onclick="addToCart('Brass Tap', 380)">+</button>
+          </div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img">🔦</div>
+        <div class="product-body">
+          <h4>MCB Switch 16A</h4>
+          <p>Single pole MCB circuit breaker for home wiring.</p>
+          <div class="product-footer">
+            <div class="product-price">NPR 220</div>
+            <button class="add-btn" onclick="addToCart('MCB Switch', 220)">+</button>
+          </div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img">🪠</div>
+        <div class="product-body">
+          <h4>PVC Pipe 1/2" (3m)</h4>
+          <p>Standard PVC pipe for water line connections.</p>
+          <div class="product-footer">
+            <div class="product-price">NPR 180</div>
+            <button class="add-btn" onclick="addToCart('PVC Pipe', 180)">+</button>
+          </div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img">🧴</div>
+        <div class="product-body">
+          <h4>Wire Roll (2.5mm)</h4>
+          <p>Copper wire roll, 10m. Suitable for home wiring.</p>
+          <div class="product-footer">
+            <div class="product-price">NPR 650</div>
+            <button class="add-btn" onclick="addToCart('Wire Roll', 650)">+</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cart -->
+    <div id="cart" style="display:none;margin-top:48px;background:white;border-radius:20px;padding:32px;border:1px solid #e8e2da;">
+      <h3 style="font-size:1.2rem;margin-bottom:20px;">🛒 Your Cart</h3>
+      <div id="cart-items"></div>
+      <div style="border-top:1px solid #e8e2da;margin-top:16px;padding-top:16px;display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-family:'Syne',sans-serif;font-weight:700;font-size:1.1rem;">Total: <span id="cart-total" style="color:var(--orange)">NPR 0</span></span>
+        <button class="btn-primary" onclick="checkout()">Order via WhatsApp →</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===== BOOKING PAGE ===== -->
+<div class="page" id="page-booking">
+  <section class="section booking-section" style="background:var(--gray-light);">
+    <div class="booking-wrapper">
+      <div class="booking-form-card">
+        <h3>Book a Service</h3>
+        <p>Fill in your details and we'll assign the best Xpert near you within the hour.</p>
+
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" id="b-name" placeholder="Ramesh Sharma">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" id="b-phone" placeholder="98XXXXXXXX">
+          </div>
+          <div class="form-group">
+            <label>Service Needed</label>
+            <select id="b-service">
+              <option>Electrical Repair</option>
+              <option>Full Home Wiring</option>
+              <option>Plumbing Repair</option>
+              <option>Pipe Installation</option>
+              <option>Bike Repair</option>
+              <option>Car Wash</option>
+              <option>Domestic Help</option>
+              <option>Product Delivery</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Your Address</label>
+          <input type="text" id="b-address" placeholder="Tinkune, Butwal-11, Rupandehi">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Preferred Date</label>
+            <input type="date" id="b-date">
+          </div>
+          <div class="form-group">
+            <label>Preferred Time</label>
+            <select id="b-time">
+              <option>8:00 AM – 10:00 AM</option>
+              <option>10:00 AM – 12:00 PM</option>
+              <option>12:00 PM – 2:00 PM</option>
+              <option>2:00 PM – 4:00 PM</option>
+              <option>4:00 PM – 6:00 PM</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Describe the Problem (optional)</label>
+          <textarea id="b-desc" placeholder="E.g. Main switch not working, water leaking from bathroom tap..."></textarea>
+        </div>
+        <button class="submit-btn" onclick="submitBooking()">Confirm Booking →</button>
+      </div>
+
+      <div class="booking-info">
+        <div class="section-label">Why Xperts?</div>
+        <h3>Trusted by Butwal Families</h3>
+        <p>We're not just any service platform. Our Xperts are trained, background-checked, and rated by real customers.</p>
+        <div class="info-item">
+          <div class="info-icon">⚡</div>
+          <div>
+            <h4>Fast Response</h4>
+            <p>Most bookings get an Xpert assigned within 1 hour</p>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">✅</div>
+          <div>
+            <h4>Verified Xperts</h4>
+            <p>All workers are identity-verified and skill-tested</p>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">💰</div>
+          <div>
+            <h4>Fair Pricing</h4>
+            <p>Transparent pricing, no hidden charges. Pay after job.</p>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">🛡️</div>
+          <div>
+            <h4>Work Guarantee</h4>
+            <p>Not satisfied? We'll send another Xpert free of charge.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="logo">X<span>perts</span></span>
+      <p>Expert Haat, Ghar Samma. Butwal's first professional home service marketplace.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Services</h5>
+      <a href="#">Electrical</a>
+      <a href="#">Plumbing</a>
+      <a href="#">Bike Repair</a>
+      <a href="#">Domestic Help</a>
+    </div>
+    <div class="footer-col">
+      <h5>Company</h5>
+      <a href="#">About Xperts</a>
+      <a href="#">Become an Xpert</a>
+      <a href="#">Blog</a>
+      <a href="#">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h5>Contact</h5>
+      <a href="#">📱 +977 98XXXXXXXX</a>
+      <a href="#">💬 WhatsApp Us</a>
+      <a href="#">📍 Butwal, Rupandehi</a>
+      <a href="#">📧 hello@xperts.com.np</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Xperts. All rights reserved.</span>
+    <span>Made with ❤️ in Butwal, Nepal</span>
+  </div>
+</footer>
+
+<!-- WhatsApp Button -->
+<a class="wa-btn" href="https://wa.me/9779800000000" target="_blank" title="Chat on WhatsApp">💬</a>
+
+<!-- Book Modal -->
+<div class="modal-overlay" id="book-modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="success-icon">📅</div>
+    <h3>Quick Book: <span id="modal-service-name">Service</span></h3>
+    <p>Fill your details below and we'll confirm within the hour.</p>
+    <div class="form-group">
+      <label>Your Phone Number</label>
+      <input type="tel" id="modal-phone" placeholder="98XXXXXXXX">
+    </div>
+    <div class="form-group">
+      <label>Your Address in Butwal</label>
+      <input type="text" id="modal-address" placeholder="Tinkune, Butwal-11">
+    </div>
+    <button class="submit-btn" onclick="quickBook()">Book via WhatsApp →</button>
+  </div>
+</div>
+
+<!-- Success Modal -->
+<div class="modal-overlay" id="success-modal">
+  <div class="modal" style="text-align:center;">
+    <div class="success-icon">🎉</div>
+    <h3>Booking Confirmed!</h3>
+    <p style="margin-bottom:24px;">We've received your booking. Our team will contact you within 1 hour to confirm your Xpert.</p>
+    <div style="background:var(--gray-light);border-radius:12px;padding:16px;margin-bottom:24px;text-align:left;">
+      <div id="booking-summary" style="font-size:0.85rem;line-height:2;"></div>
+    </div>
+    <button class="submit-btn" onclick="closeSuccessModal()">Done ✓</button>
+  </div>
+</div>
+
+<script>
+  // Page navigation
+  function showPage(page) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('page-' + page).classList.add('active');
+    const tabs = document.querySelectorAll('.tab-btn');
+    const pageMap = { home: 0, services: 1, xperts: 2, products: 3, booking: 4 };
+    if (pageMap[page] !== undefined) tabs[pageMap[page]].classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // Booking form
+  function submitBooking() {
+    const name = document.getElementById('b-name').value;
+    const phone = document.getElementById('b-phone').value;
+    const service = document.getElementById('b-service').value;
+    const address = document.getElementById('b-address').value;
+    const date = document.getElementById('b-date').value;
+    const time = document.getElementById('b-time').value;
+
+    if (!name || !phone || !address) {
+      alert('Please fill in your name, phone, and address!');
+      return;
+    }
+
+    document.getElementById('booking-summary').innerHTML = `
+      <strong>Name:</strong> ${name}<br>
+      <strong>Phone:</strong> ${phone}<br>
+      <strong>Service:</strong> ${service}<br>
+      <strong>Address:</strong> ${address}<br>
+      <strong>Time:</strong> ${date || 'ASAP'} · ${time}
+    `;
+    document.getElementById('success-modal').classList.add('open');
+  }
+
+  function closeSuccessModal() {
+    document.getElementById('success-modal').classList.remove('open');
+  }
+
+  // Quick book modal
+  function openBookModal(service) {
+    document.getElementById('modal-service-name').textContent = service;
+    document.getElementById('book-modal').classList.add('open');
+  }
+  function closeModal() {
+    document.getElementById('book-modal').classList.remove('open');
+  }
+  function quickBook() {
+    const phone = document.getElementById('modal-phone').value;
+    const addr = document.getElementById('modal-address').value;
+    const svc = document.getElementById('modal-service-name').textContent;
+    if (!phone) { alert('Please enter your phone number!'); return; }
+    closeModal();
+    document.getElementById('booking-summary').innerHTML = `
+      <strong>Service:</strong> ${svc}<br>
+      <strong>Phone:</strong> ${phone}<br>
+      <strong>Address:</strong> ${addr || 'Butwal'}
+    `;
+    document.getElementById('success-modal').classList.add('open');
+  }
+
+  // Cart
+  let cart = [];
+  function addToCart(name, price) {
+    const existing = cart.find(i => i.name === name);
+    if (existing) { existing.qty++; }
+    else { cart.push({ name, price, qty: 1 }); }
+    renderCart();
+  }
+  function renderCart() {
+    const cartEl = document.getElementById('cart');
+    const itemsEl = document.getElementById('cart-items');
+    const totalEl = document.getElementById('cart-total');
+    if (cart.length === 0) { cartEl.style.display = 'none'; return; }
+    cartEl.style.display = 'block';
+    let total = 0;
+    itemsEl.innerHTML = cart.map(i => {
+      total += i.price * i.qty;
+      return `<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #f1ede7;font-size:0.9rem;">
+        <span>${i.name} × ${i.qty}</span>
+        <span style="font-weight:600;">NPR ${(i.price * i.qty).toLocaleString()}</span>
+      </div>`;
+    }).join('');
+    totalEl.textContent = 'NPR ' + total.toLocaleString();
+  }
+  function checkout() {
+    const items = cart.map(i => `${i.name} x${i.qty}`).join(', ');
+    alert(`Order placed! 🎉\n\nItems: ${items}\n\nWe'll contact you on WhatsApp to confirm delivery.`);
+    cart = [];
+    renderCart();
+  }
+
+  // Set today's date as default
+  document.getElementById('b-date').valueAsDate = new Date();
+
+  // Close modals on overlay click
+  document.querySelectorAll('.modal-overlay').forEach(overlay => {
+    overlay.addEventListener('click', (e) => {
+      if (e.target === overlay) {
+        overlay.classList.remove('open');
+      }
+    });
+  });
+</script>
+</body>
+</html>
